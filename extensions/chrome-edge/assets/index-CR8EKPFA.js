@@ -249,7 +249,7 @@ end`},nl=function(){for(var n=[],t=0;t<arguments.length;t++)n[t]=arguments[t];re
           </div>
           <p class="disclosure">
             <strong>Honest Disclosure:</strong> NullInk is an independent privacy tool built with AI assistance and verified with deterministic automated tests.
-            No tracking, no cookies, no analytics, and no recurring subscriptions. <a href="./privacy.html" style="color:var(--accent);">Privacy Policy</a>.
+            No tracking, no cookies, no analytics, and no recurring subscriptions. <a href="./privacy.html" style="color:var(--accent);">Privacy Policy</a> · <a href="./THIRD_PARTY_LICENSES.txt" style="color:var(--accent);">Open-Source Licenses</a>.
           </p>
         </section>
       </main>

@@ -1,85 +1,34 @@
-# NullInk
+# NullInk — True Offline PDF Redactor & Metadata Stripper
 
-**100% offline browser-based PDF redactor, hidden text leak checker, and metadata stripper.**
+**NullInk** permanently redacts sensitive text and strips hidden metadata from PDFs **100% locally in your browser**—zero cloud uploads, zero accounts, zero tracking.
 
-- **Live Web App:** https://nullink-pdf.pages.dev/
-- **Privacy Policy:** https://nullink-pdf.pages.dev/privacy.html
-- **Optional Offline Pro Bundle (Pay-What-You-Want, $0+):** https://whizardry.gumroad.com/l/nullink-pro
+## Try or Install (100% Offline · Zero Permissions)
+- **Live Web App (Free, no signup):** https://nullink-pdf.pages.dev/
+- **Firefox Add-ons (AMO):** https://addons.mozilla.org/addon/nullink-offline-pdf-redactor/
+- **Microsoft Edge Add-ons:** https://microsoftedge.microsoft.com/addons/detail/ffefdobfjabojkeiohhjacbdkjmfhaoe
+- **Standalone Offline Pro Bundle (Pay-What-You-Want, $0+):** https://whizardry.gumroad.com/l/nullink-pro
 
----
+## Why NullInk Exists
+Drawing a black rectangle in many PDF viewers leaves the underlying text selectable and copy-pasteable, while uploading leases, bank statements, medical records, or court exhibits to free online PDF editors exposes private files to unknown remote servers.
 
-## Why NullInk?
+NullInk solves both verifiably:
+1. **True Pixel Redaction:** Renders redacted pages to high-DPI canvases (150–300 DPI), burns opaque boxes (Ink Black, Whiteout, or Charcoal) directly into the pixel bitmap, and rebuilds a fresh PDF with zero underlying text layer.
+2. **Complete Metadata Stripping:** Inspects and strips Author, Title, Subject, Creator, Producer, Keywords, Dates, XMP streams, AcroForm fields, and annotations.
+3. **Browser-Enforced Offline Security:** Production builds inject `Content-Security-Policy: connect-src 'none'`, and the Chrome/Edge Manifest V3 extension requests **zero permissions** (`permissions: []`).
+4. **Automatic Post-Export Verification:** Re-parses every exported PDF locally to verify `0` hidden selectable text characters on flattened pages and `0` remaining metadata fields.
 
-Drawing a black rectangle in most PDF viewers only places a removable annotation layer on top of selectable text—anyone can highlight, copy, or extract the text underneath. Meanwhile, uploading bank statements, leases, tax returns, or medical forms to free cloud PDF websites sends confidential documents to third-party servers.
+## Honest Pricing (No Subscriptions)
+- **Free Forever (No watermarks):** Manual drag-to-redact, full metadata inspection & stripping, and post-export verification up to 3 pages per document.
+- **Pro ($15 one-time):** Unlimited pages, local PII Auto-Detect (SSN, EIN, Email, Phone, Luhn-validated Credit Cards, IPv4, Custom Terms — including split-run bank/tax PDFs), custom redaction labels (`[REDACTED]`, `(b)(6)`), and downloadable SHA-256 Verification Audit Receipts. Verified offline via Ed25519 keys with zero license server.
 
-NullInk solves both strictly inside your browser with zero uploads:
-
-1. **True Pixel Redaction:** Renders redacted pages to high-DPI canvases (150–300 DPI), burns opaque redaction boxes directly onto the pixels, and rebuilds a clean PDF with zero underlying text layer.
-2. **Test Any PDF for Hidden Text Leaks (`leak-checker.html`):** Drop any PDF—including documents redacted in Preview, Word, or another PDF editor—to audit selectable text characters, PII patterns (SSN, EIN, email, phone, Luhn cards), Info-dict metadata, XMP streams, AcroForm fields, and overlay annotations, plus export a JSON audit report with SHA-256 hash.
-3. **Complete Metadata Stripping:** Inspects and removes Info-dict metadata (`Author`, `Creator`, `Producer`, `Title`, `Subject`, `Keywords`, dates), XMP streams, AcroForm fields, and annotations.
-4. **Strict Offline Enforcement:** Production HTML pages and browser extensions enforce `Content-Security-Policy: connect-src 'none'` (verifiable in browser DevTools) and request zero browser permissions (`permissions: []`). Works with Wi-Fi turned off.
-
----
-
-## Repository Structure
-
-```text
-.
-├── leak-checker/              # Unminified source for "Test Any PDF for Hidden Text Leaks"
-│   ├── core.js                # Pure PDF.js + pdf-lib leak & metadata audit engine
-│   ├── ui.js                  # Browser UI controller (100% local, zero network calls)
-│   ├── leak-checker.css       # Styles matching NullInk design tokens
-│   └── index.html             # Standalone offline Leak Checker page
-├── web-app/                   # Static offline web build (Redactor + leak-checker.html)
-├── extensions/
-│   ├── chrome-edge/           # Manifest V3 extension for Chrome, Edge, Brave, Arc, Vivaldi
-│   └── firefox/               # Manifest V3 extension for Firefox (AMO-ready, $0)
-├── scripts/
-│   ├── build-leak-checker.mjs # Bundles leak-checker into web-app/ and extensions/
-│   ├── package-firefox.mjs    # Builds dist/nullink-firefox-v0.1.0.zip
-│   └── verify-all.mjs         # Automated CSP, manifest, and real PDF leak tests
-├── docs/
-│   ├── FIREFOX_AMO_SUBMISSION.md
-│   └── GITHUB_RELEASE_CHECKLIST.md
-├── PRIVACY.md
-├── SECURITY.md
-└── CONTRIBUTING.md
-```
-
----
-
-## Quick Start & Verification
-
-Requires Node.js 20+.
-
+## Development & Packaging
 ```bash
 npm install
-npm run release:check
+npm test            # Run deterministic unit tests (PII, destructive rebuild, Ed25519)
+npm run dev         # Local dev server
+npm run build:ext   # Build dist/ (web) + dist-ext/ (Chrome/Edge MV3 extension)
+npm run release     # Build & package upload-ready ZIPs into release/
 ```
 
-`npm run release:check` runs:
-1. `npm run build:leak-checker` — bundles `leak-checker/` into `web-app/`, `extensions/chrome-edge/`, and `extensions/firefox/`.
-2. `npm run package:firefox` — creates `dist/nullink-firefox-v0.1.0.zip` for Mozilla Add-ons (AMO).
-3. `npm test` — verifies `connect-src 'none'` CSP across all HTML/manifests, validates Chrome/Edge and Firefox MV3 manifests, and runs real PDF leak detection tests (asserting a fake-redacted sample PDF fails and a stripped zero-text PDF passes).
-4. `npm run lint:firefox` — validates the Firefox package with Mozilla's official `addons-linter` (0 errors).
-
----
-
-## Installing Browser Extensions Locally
-
-### Firefox (Desktop 142+)
-- Load `extensions/firefox/manifest.json` via `about:debugging#/runtime/this-firefox` -> **Load Temporary Add-on**, or submit `dist/nullink-firefox-v0.1.0.zip` on [Mozilla Add-ons (AMO)](https://addons.mozilla.org/developers/) ($0).
-- Declares `permissions: []` and `browser_specific_settings.gecko.data_collection_permissions.required: ["none"]`.
-
-### Chrome / Edge / Brave / Arc / Vivaldi
-- Open `chrome://extensions` or `edge://extensions`, enable **Developer mode**, click **Load unpacked**, and select `extensions/chrome-edge/`.
-
----
-
-## Honest Disclosure
-
-NullInk is an independent privacy tool built with AI assistance and verified with deterministic automated tests. Always visually inspect redacted PDFs in your PDF viewer before legal, medical, or financial filing.
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
+## Transparency & License
+Built independently with AI assistance and verified with deterministic automated tests. See [PRIVACY.md](PRIVACY.md). Always visually inspect redacted files before legal or medical filing.

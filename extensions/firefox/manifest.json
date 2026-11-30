@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "NullInk — Offline PDF Redactor",
   "short_name": "NullInk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Permanently redact PDFs, test for hidden text leaks, and strip metadata 100% locally. Zero uploads, zero permissions.",
   "homepage_url": "https://nullink-pdf.pages.dev/",
   "permissions": [],

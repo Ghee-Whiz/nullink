@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "NullInk — Offline PDF Redactor & Metadata Stripper",
   "short_name": "NullInk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Permanently redact PDFs and strip hidden metadata 100% locally in your browser. Zero uploads, zero permissions.",
   "permissions": [],
   "action": {

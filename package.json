@@ -1,6 +1,6 @@
 {
   "name": "nullink",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "description": "100% offline browser PDF redactor, hidden text leak checker, and metadata stripper (connect-src 'none').",
@@ -8,7 +8,7 @@
   "scripts": {
     "build:leak-checker": "node scripts/build-leak-checker.mjs",
     "package:firefox": "node scripts/package-firefox.mjs",
-    "lint:firefox": "addons-linter dist/nullink-firefox-v0.1.0.zip",
+    "lint:firefox": "addons-linter dist/nullink-firefox-v0.1.1.zip",
     "test": "node scripts/verify-all.mjs",
     "release:check": "npm run build:leak-checker && npm run package:firefox && npm run test && npm run lint:firefox"
   },
